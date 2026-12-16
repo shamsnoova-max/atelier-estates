@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATELIER ESTATES | Exceptional Residences</title>
+<meta name="description" content="Atelier Estates represents a private collection of architecturally significant villas, penthouses, townhouses and estates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f6f1e7;--ivory-2:#ede6d7;--charcoal:#1f1e1c;--charcoal-2:#2b2a27;
+  --champagne:#b9a27a;--champagne-d:#8f7a55;--muted:#6d6a63;--line:rgba(31,30,28,.14);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;background:var(--ivory);color:var(--charcoal);line-height:1.7;font-size:16px;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1240px,100% - 44px);margin-inline:auto}
+section{padding:84px 0}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne-d);font-weight:400;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--champagne)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,6.5vw,3.6rem)}
+h2 em,h1 em{font-style:italic;color:var(--champagne-d)}
+p{color:var(--muted)}
+.btn{display:inline-block;padding:16px 34px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;border:1px solid var(--charcoal);background:transparent;cursor:pointer;transition:all .45s var(--ease);font-weight:400}
+.btn:hover{background:var(--charcoal);color:var(--ivory)}
+.btn.light{border-color:rgba(246,241,231,.7);color:var(--ivory)}
+.btn.light:hover{background:var(--ivory);color:var(--charcoal)}
+.btn.solid{background:var(--charcoal);color:var(--ivory)}
+.btn.solid:hover{background:var(--champagne-d);border-color:var(--champagne-d)}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;padding:22px 0;transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s;color:var(--ivory)}
+header.scrolled{background:rgba(246,241,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0;color:var(--charcoal);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:1.35rem;letter-spacing:.34em;font-weight:500}
+.logo span{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.5em;margin-top:2px;font-weight:300;opacity:.8}
+.links{display:none;gap:38px;list-style:none}
+.links a{font-size:11px;letter-spacing:.26em;text-transform:uppercase;position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;transition:width .4s var(--ease)}
+.links a:hover::after{width:100%}
+.burger{width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative;z-index:70;color:inherit}
+.burger i{position:absolute;left:10px;right:10px;height:1px;background:currentColor;transition:transform .45s var(--ease),top .45s var(--ease),opacity .3s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
+.burger[aria-expanded="true"]{color:var(--ivory)}
+.burger[aria-expanded="true"] i:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){top:22px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;background:var(--charcoal);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:0 32px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.menu.open{opacity:1;visibility:visible}
+.menu a{font-family:var(--serif);font-size:clamp(2.2rem,10vw,3.4rem);color:var(--ivory);display:block;padding:8px 0;transform:translateY(24px);opacity:0;transition:transform .7s var(--ease),opacity .7s var(--ease),color .3s}
+.menu.open a{transform:none;opacity:1}
+.menu.open a:nth-child(2){transition-delay:.06s}.menu.open a:nth-child(3){transition-delay:.12s}.menu.open a:nth-child(4){transition-delay:.18s}.menu.open a:nth-child(5){transition-delay:.24s}
+.menu a:hover{color:var(--champagne)}
+.menu small{position:absolute;bottom:34px;left:32px;color:rgba(246,241,231,.5);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--ivory);padding:0 0 70px;overflow:hidden;background:var(--charcoal)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{animation:drift 26s ease-out both;transform-origin:60% 50%}
+@keyframes drift{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,17,.55) 0%,rgba(20,19,17,.15) 38%,rgba(20,19,17,.82) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{color:var(--champagne)}
+.hero h1{font-size:clamp(2.9rem,13vw,7rem);max-width:12ch;font-weight:400}
+.hero h1 em{color:var(--champagne)}
+.hero p{color:rgba(246,241,231,.82);max-width:460px;margin:26px 0 38px;font-size:1.02rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.scroll-cue{position:absolute;right:22px;bottom:70px;z-index:2;writing-mode:vertical-rl;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(246,241,231,.7);display:none}
+.fade-in{opacity:0;transform:translateY(26px);animation:rise 1.3s var(--ease) forwards}
+.d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.75s}.d4{animation-delay:1s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Intro */
+.intro-grid{display:grid;gap:50px}
+.intro-text p{margin-top:22px;max-width:520px}
+.intro-text .lead{font-family:var(--serif);font-size:1.5rem;line-height:1.4;color:var(--charcoal);margin-top:28px}
+.intro-img{position:relative;aspect-ratio:4/5;background:var(--ivory-2)}
+.intro-img .small{position:absolute;width:46%;aspect-ratio:1;right:-8px;bottom:-34px;border:8px solid var(--ivory);background:var(--ivory-2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px;padding-top:30px;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:2.4rem;font-weight:400;line-height:1;color:var(--charcoal)}
+.stats span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* Collection */
+.collection{background:var(--ivory-2)}
+.head{display:grid;gap:22px;margin-bottom:38px}
+.filters{display:flex;gap:10px;overflow-x:auto;padding:4px 0 14px;margin-bottom:26px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;background:none;border:1px solid var(--line);padding:11px 22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .4s var(--ease);color:var(--charcoal);font-weight:400}
+.filters button:hover{border-color:var(--charcoal)}
+.filters button.active{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
+.grid{display:grid;gap:34px}
+.card{display:block;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.card.hide{display:none}
+.card.fading{opacity:0;transform:translateY(14px)}
+.card figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(135deg,#3a3833,#1f1e1c)}
+.card figure img{transition:transform 1.4s var(--ease)}
+.card:hover figure img{transform:scale(1.06)}
+.card .tag{position:absolute;top:16px;left:16px;background:rgba(246,241,231,.94);padding:6px 14px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--charcoal);font-weight:400}
+.card .info{padding:22px 0 0}
+.card .loc{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne-d);font-weight:400}
+.card h3{font-size:1.75rem;margin:6px 0 12px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.card .price{font-family:var(--serif);font-size:1.35rem;color:var(--charcoal)}
+.card .enq{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--champagne);padding-bottom:2px;color:var(--charcoal);margin-top:14px;display:inline-block}
+.empty{display:none;text-align:center;padding:50px 0;font-family:var(--serif);font-size:1.4rem}
+
+/* About */
+.about-grid{display:grid;gap:44px}
+.about-img{aspect-ratio:5/4;background:var(--ivory-2)}
+.values{margin-top:34px;display:grid;gap:0}
+.values div{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:8px}
+.values div:last-child{border-bottom:1px solid var(--line)}
+.values span{font-family:var(--serif);color:var(--champagne-d);font-size:1.3rem}
+.values h3{font-size:1.45rem;margin-bottom:4px}
+.values p{font-size:.95rem}
+.quote{background:var(--charcoal);color:var(--ivory);text-align:center;padding:90px 0}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.7rem,5.6vw,3rem);line-height:1.25;max-width:880px;margin:0 auto}
+.quote cite{display:block;margin-top:28px;font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne)}
+
+/* Contact */
+.contact-grid{display:grid;gap:50px}
+.details{margin-top:34px;display:grid;gap:22px}
+.details small{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne-d);font-weight:400}
+.details p{color:var(--charcoal)}
+form{display:grid;gap:26px}
+.field{position:relative}
+.field label{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:400}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(31,30,28,.35);padding:10px 0;font-size:16px;border-radius:0;outline:none;transition:border-color .35s;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--charcoal) 50%),linear-gradient(135deg,var(--charcoal) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.field textarea{resize:vertical;min-height:110px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--champagne-d)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#9a4a3c}
+.err{display:none;color:#9a4a3c;font-size:12.5px;margin-top:6px}
+.field.invalid .err{display:block}
+.success{display:none;padding:22px;border:1px solid var(--champagne);background:rgba(185,162,122,.12);font-family:var(--serif);font-size:1.3rem;color:var(--charcoal)}
+.success.show{display:block}
+.hp{position:absolute;left:-9999px}
+
+/* Footer */
+footer{background:var(--charcoal);color:rgba(246,241,231,.72);padding:74px 0 34px}
+.foot{display:grid;gap:42px;padding-bottom:48px;border-bottom:1px solid rgba(246,241,231,.14)}
+footer .logo{color:var(--ivory);margin-bottom:18px;display:block}
+footer p{color:rgba(246,241,231,.6);max-width:340px;font-size:.95rem}
+footer h4{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne);margin-bottom:16px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:8px;font-size:.95rem}
+footer a:hover{color:var(--champagne)}
+.legal{display:flex;flex-direction:column;gap:8px;padding-top:26px;font-size:11.5px;letter-spacing:.08em;color:rgba(246,241,231,.45)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:720px){
+  section{padding:120px 0}
+  .grid{grid-template-columns:repeat(2,1fr);gap:44px 30px}
+  .stats b{font-size:3rem}
+  .foot{grid-template-columns:1.6fr 1fr 1fr}
+  .legal{flex-direction:row;justify-content:space-between}
+  .scroll-cue{display:block}
+}
+@media(min-width:960px){
+  .burger,.menu{display:none}
+  .links{display:flex}
+  .intro-grid{grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+  .head{grid-template-columns:1fr auto;align-items:end}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .about-grid{grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+  .contact-grid{grid-template-columns:.9fr 1.1fr;gap:100px}
+  .hero{padding-bottom:90px}
+  .grid .card:nth-child(3n+2){margin-top:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal,.fade-in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Atelier Estates home">ATELIER<span>ESTATES</span></a>
+    <ul class="links">
+      <li><a href="#maison">Maison</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Mobile navigation">
+  <a href="#maison">Maison</a>
+  <a href="#collection">Collection</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" style="font-style:italic;color:var(--champagne)">Private Viewing</a>
+  <small>By appointment only</small>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" style="padding-top:0">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80" alt="Contemporary luxury residence with pool at dusk" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="eyebrow fade-in d1">Private Real Estate Advisory</div>
+    <h1 class="fade-in d2">Residences of <em>quiet</em> distinction</h1>
+    <p class="fade-in d3">A considered collection of architecturally significant homes, represented with discretion for those who value substance over spectacle.</p>
+    <div class="hero-cta fade-in d4">
+      <a href="#collection" class="btn light">View the Collection</a>
+      <a href="#contact" class="btn light" style="border-color:transparent;padding-left:0">Private Enquiry &rarr;</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- INTRO -->
+<section id="maison">
+  <div class="wrap intro-grid">
+    <div class="intro-text reveal">
+      <div class="eyebrow">The Maison</div>
+      <h2>Homes chosen <em>as carefully</em> as they are built</h2>
+      <p class="lead">We do not list properties. We curate them.</p>
+      <p>Since our founding, Atelier Estates has represented a limited number of residences each year, each selected for its architecture, its setting and its capacity to endure. Our advisors work quietly and personally, from first private viewing through to final signature.</p>
+      <div class="stats">
+        <div><b data-count="18">0</b><span>Years of practice</span></div>
+        <div><b data-count="240">0</b><span>Residences placed</span></div>
+        <div><b data-count="12">0</b><span>Global cities</span></div>
+      </div>
+    </div>
+    <div class="intro-img reveal">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80" alt="Modern villa architecture with warm evening light" loading="lazy">
+      <div class="small"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Refined living interior" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Featured Collection</div>
+        <h2>The current <em>selection</em></h2>
+      </div>
+      <p style="max-width:340px">Eight residences, each available for private viewing. Filter by typology to refine the selection.</p>
+    </div>
+
+    <div class="filters reveal" id="filters" role="tablist" aria-label="Property categories">
+      <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button data-filter="villa" role="tab" aria-selected="false">Villas</button>
+      <button data-filter="penthouse" role="tab" aria-selected="false">Penthouses</button>
+      <button data-filter="townhouse" role="tab" aria-selected="false">Townhouses</button>
+      <button data-filter="estate" role="tab" aria-selected="false">Estates</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card reveal" data-cat="villa">
+        <figure><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Villa with terraces and pool" loading="lazy"><span class="tag">Villa</span></figure>
+        <div class="info">
+          <div class="loc">Malibu, California</div>
+          <h3>Casa Meridian</h3>
+          <div class="meta"><span>6 Bedrooms &middot; 9,200 sq ft</span><span class="price">$14.8M</span></div>
+          <a href="#contact" class="enq" data-prop="Casa Meridian">Enquire</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="penthouse">
+        <figure><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" alt="Glass tower in the city skyline" loading="lazy"><span class="tag">Penthouse</span></figure>
+        <div class="info">
+          <div class="loc">Manhattan, New York</div>
+          <h3>The Sovereign Sky Residence</h3>
+          <div class="meta"><span>4 Bedrooms &middot; 5,100 sq ft</span><span class="price">$22.5M</span></div>
+          <a href="#contact" class="enq" data-prop="The Sovereign Sky Residence">Enquire</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="estate">
+        <figure><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80" alt="Grand estate with landscaped grounds" loading="lazy"><span class="tag">Estate</span></figure>
+        <div class="info">
+          <div class="loc">Surrey, United Kingdom</div>
+          <h3>Hartwell Park</h3>
+          <div class="meta"><span>9 Bedrooms &middot; 14 Acres</span><span class="price">&pound;18.2M</span></div>
+          <a href="#contact" class="enq" data-prop="Hartwell Park">Enquire</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="townhouse">
+        <figure><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80" alt="Elegant townhouse facade" loading="lazy"><span class="tag">Townhouse</span></figure>
+        <div class="info">
+          <div class="loc">Kensington, London</div>
+          <h3>Eldon Mews House</h3>
+          <div class="meta"><span>5 Bedrooms &middot; 4,300 sq ft</span><span class="price">&pound;9.6M</span></div>
+          <a href="#contact" class="enq" data-prop="Eldon Mews House">Enquire</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="villa">
+        <figure><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Modern villa with glass and stone" loading="lazy"><span class="tag">Villa</span></figure>
+        <div class="info">
+          <div class="loc">Cap d&rsquo;Antibes, France</div>
+          <h3>Villa Aurelle</h3>
+          <div class="meta"><span>7 Bedrooms &middot; 8,400 sq ft</span><span class="price">&euro;16.9M</span></div>
+          <a href="#contact" class="enq" data-prop="Villa Aurelle">Enquire</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="penthouse">
+        <figure><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80" alt="Luxury high-rise residence" loading="lazy"><span class="tag">Penthouse</span></figure>
+        <div class="info">
+          <div class="loc">Marina Bay, Singapore</div>
+          <h3>Halcyon Crown Suite</h3>
+          <div class="meta"><span>3 Bedrooms &middot; 3,900 sq ft</span><span class="price">S$12.4M</span></div>
+          <a href="#contact" class="enq" data-prop="Halcyon Crown Suite">Enquire</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="estate">
+        <figure><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80" alt="Country estate residence" loading="lazy"><span class="tag">Estate</span></figure>
+        <div class="info">
+          <div class="loc">Napa Valley, California</div>
+          <h3>Vigneron&rsquo;s Rest</h3>
+          <div class="meta"><span>6 Bedrooms &middot; 32 Acres</span><span class="price">$11.3M</span></div>
+          <a href="#contact" class="enq" data-prop="Vigneron's Rest">Enquire</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="townhouse">
+        <figure><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80" alt="Contemporary townhouse exterior" loading="lazy"><span class="tag">Townhouse</span></figure>
+        <div class="info">
+          <div class="loc">Tribeca, New York</div>
+          <h3>Greenwich Row No. 7</h3>
+          <div class="meta"><span>4 Bedrooms &middot; 3,600 sq ft</span><span class="price">$8.7M</span></div>
+          <a href="#contact" class="enq" data-prop="Greenwich Row No. 7">Enquire</a>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="empty">No residences are currently available in this category.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=80" alt="Architectural residence at twilight" loading="lazy">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">About Atelier</div>
+      <h2>An advisory built on <em>restraint</em></h2>
+      <p style="margin-top:22px;max-width:520px">Atelier Estates is an independent practice of architects, valuers and negotiators. We advise a small number of private clients at a time, which allows each relationship the attention it requires.</p>
+      <div class="values">
+        <div><span>I</span><section style="padding:0"><h3>Curation</h3><p>Only residences of genuine architectural merit are represented.</p></section></div>
+        <div><span>II</span><section style="padding:0"><h3>Discretion</h3><p>Private viewings, confidential negotiation and off-market access.</p></section></div>
+        <div><span>III</span><section style="padding:0"><h3>Stewardship</h3><p>Guidance continues long after completion, from restoration to resale.</p></section></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <div class="wrap reveal">
+    <blockquote>&ldquo;A great house is not displayed. It is discovered, slowly, and then understood.&rdquo;</blockquote>
+    <cite>The Founding Principle</cite>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Private Enquiry</div>
+      <h2>Arrange a <em>viewing</em></h2>
+      <p style="margin-top:22px;max-width:440px">Share a few details and a senior advisor will respond personally within one business day.</p>
+      <div class="details">
+        <div><small>Office</small><p>14 Marlowe Row, Mayfair<br>London W1K 2PL</p></div>
+        <div><small>Telephone</small><p>+44 20 7946 0182</p></div>
+        <div><small>Correspondence</small><p>private@atelierestates.com</p></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" autocomplete="name">
+          <div class="err">Please enter your full name.</div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+          <div class="err">Please enter a valid email address.</div>
+        </div>
+        <div class="field">
+          <label for="phone">Telephone (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          <div class="err">Please enter a valid telephone number.</div>
+        </div>
+        <div class="field">
+          <label for="interest">Area of Interest</label>
+          <select id="interest" name="interest">
+            <option value="">Select an option</option>
+            <option>Villas</option>
+            <option>Penthouses</option>
+            <option>Townhouses</option>
+            <option>Estates</option>
+            <option>Selling a Property</option>
+            <option>General Enquiry</option>
+          </select>
+          <div class="err">Please select an area of interest.</div>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message"></textarea>
+          <div class="err">Please write a message of at least 15 characters.</div>
+        </div>
+        <input class="hp" type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div><button type="submit" class="btn solid">Send Enquiry</button></div>
+        <div class="success" id="success" role="status">Thank you. Your enquiry has been received and an advisor will be in touch shortly.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo">ATELIER<span>ESTATES</span></a>
+        <p>Private advisory for exceptional residences across the world&rsquo;s most considered addresses.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#maison">Maison</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Offices</h4>
+        <ul>
+          <li>London</li><li>New York</li><li>Cap d&rsquo;Antibes</li><li>Singapore</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr">2026</span> Atelier Estates. All rights reserved.</span>
+      <span>Privacy &middot; Terms &middot; Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  // Year
+  $('#yr').textContent=new Date().getFullYear();
+
+  // Header scroll state
+  var header=$('header');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Mobile menu
+  var burger=$('#burger'),menu=$('#menu');
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open);
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    document.body.style.overflow=open?'hidden':'';
+  }
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  $$('a',menu).forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>=960)setMenu(false)});
+
+  // Image fallback (keeps layout elegant if a photo fails to load)
+  $$('img').forEach(function(img){
+    img.addEventListener('error',function(){img.style.opacity='0'});
+  });
+
+  // Reveal on scroll
+  var revealEls=$$('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var el=en.target,sibs=el.parentElement?$$('.reveal',el.parentElement):[];
+          var i=Math.max(0,sibs.indexOf(el));
+          el.style.transitionDelay=(Math.min(i,3)*90)+'ms';
+          el.classList.add('in');io.unobserve(el);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){io.observe(el)});
+  }else{revealEls.forEach(function(el){el.classList.add('in')})}
+
+  // Counters
+  var counters=$$('[data-count]');
+  function runCount(el){
+    var target=+el.dataset.count,t0=null,dur=1600;
+    function step(t){
+      if(!t0)t0=t;
+      var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e);
+      if(p<1)requestAnimationFrame(step);else el.textContent=target+(target>=100?'+':'');
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){runCount(e.target);co.unobserve(e.target)}})},{threshold:.6});
+    counters.forEach(function(c){co.observe(c)});
+  }else{counters.forEach(function(c){c.textContent=c.dataset.count})}
+
+  // Filters
+  var filterBtns=$$('#filters button'),cards=$$('.card'),empty=$('#empty');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filterBtns.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false')});
+      btn.classList.add('active');btn.setAttribute('aria-selected','true');
+      var f=btn.dataset.filter,shown=0;
+      cards.forEach(function(c){c.classList.add('fading')});
+      setTimeout(function(){
+        cards.forEach(function(c){
+          var match=f==='all'||c.dataset.cat===f;
+          c.classList.toggle('hide',!match);
+          if(match){shown++;c.classList.add('in');c.style.transitionDelay='0ms'}
+        });
+        empty.style.display=shown?'none':'block';
+        requestAnimationFrame(function(){cards.forEach(function(c){c.classList.remove('fading')})});
+      },280);
+    });
+  });
+
+  // Enquire shortcut: pre-fill message
+  var map={Villa:'Villas',Penthouse:'Penthouses',Townhouse:'Townhouses',Estate:'Estates'};
+  $$('.enq').forEach(function(a){
+    a.addEventListener('click',function(){
+      var card=a.closest('.card'),tag=$('.tag',card).textContent.trim();
+      $('#interest').value=map[tag]||'';
+      var m=$('#message');
+      if(!m.value.trim())m.value='I would like to arrange a private viewing of '+a.dataset.prop+'.';
+    });
+  });
+
+  // Form validation
+  var form=$('#form'),success=$('#success');
+  var rules={
+    name:function(v){return v.trim().length>=2},
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())},
+    phone:function(v){return v.trim()===''||/^[+()\d][\d\s().-]{6,}$/.test(v.trim())},
+    interest:function(v){return v!==''},
+    message:function(v){return v.trim().length>=15}
+  };
+  function check(id){
+    var el=document.getElementById(id),ok=rules[id](el.value);
+    el.closest('.field').classList.toggle('invalid',!ok);
+    el.setAttribute('aria-invalid',!ok);
+    return ok;
+  }
+  Object.keys(rules).forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('blur',function(){check(id)});
+    el.addEventListener('input',function(){if(el.closest('.field').classList.contains('invalid'))check(id)});
+    el.addEventListener('change',function(){if(el.closest('.field').classList.contains('invalid'))check(id)});
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    success.classList.remove('show');
+    var first=null,valid=true;
+    Object.keys(rules).forEach(function(id){if(!check(id)){valid=false;if(!first)first=document.getElementById(id)}});
+    if(!valid){first.focus();return}
+    if($('#hp').value)return; // bot trap
+    /* Connect a form service here (e.g. Netlify Forms, Formspree) to receive submissions. */
+    form.reset();
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
